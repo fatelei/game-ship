@@ -1,10 +1,12 @@
 # Game Ship
 
-为 Codex 提供的中文小游戏发布 Skill。覆盖 TapTap、Bilibili Toy、微信小游戏和小红书小工具，帮助开发者分平台适配、验包、准备材料和跟踪审核。
+[简体中文](README.zh-CN.md)
 
-## 安装
+A Codex skill for adapting, checking and publishing mini games on four platforms in China. It keeps builds separate and prepares store listings and review notes in Chinese.
 
-首次安装可在终端运行以下命令。已有同名 Skill 时先比较版本，保留本地修改。
+## Install
+
+For a first install, run the following commands. If you already have a copy, compare it with the new version before replacing local changes.
 
 ```sh
 git clone https://github.com/fatelei/game-ship.git
@@ -13,21 +15,21 @@ mkdir -p "$skills"
 test ! -e "$skills/game-publish-cn" && cp -R game-ship/game-publish-cn "$skills/"
 ```
 
-重新打开 Codex，在游戏项目中输入以下请求。
+Reopen Codex in your game project and try this prompt.
 
-> 用 $game-publish-cn 检查当前游戏，分别为四个平台打包自测，列出缺少的上架材料，暂不上传。
+> Use $game-publish-cn to build and test this game on all four platforms. List missing release materials. Keep everything local.
 
-## 分平台指南
+## Platform guides
 
 - [TapTap](game-publish-cn/references/taptap.md)
 - [Bilibili Toy](game-publish-cn/references/toy.md)
-- [微信小游戏](game-publish-cn/references/wechat.md)
-- [小红书小工具](game-publish-cn/references/xhs.md)
-- [通用上架材料](game-publish-cn/references/materials.md)
+- [WeChat Mini Games](game-publish-cn/references/wechat.md)
+- [Xiaohongshu MiniTool](game-publish-cn/references/xhs.md)
+- [Release materials](game-publish-cn/references/materials.md)
 
-## 本地预检
+## Check local builds
 
-在仓库根目录使用 Python 3.9 或更高版本运行。把示例路径换成实际产物路径。
+Run from the repository root with Python 3.9 or later. Substitute your build paths.
 
 ```sh
 python3 game-publish-cn/scripts/check.py tap dist/tap.zip
@@ -36,4 +38,4 @@ python3 game-publish-cn/scripts/check.py wx ./wechat
 python3 game-publish-cn/scripts/check.py xhs dist/xhs.zip
 ```
 
-脚本只读取本地文件，检查包结构和常见资源问题。发布前仍需按各平台要求完成官方校验、真机测试和账号授权。
+The checker reads local files only. It checks structure and common asset issues. Publishing still requires platform access, official checks and device testing.

@@ -1,10 +1,9 @@
-# 材料与版本交接
+# Release materials
 
-从实际候选包梳理目标、操作、失败条件、进度、奖励、付费、广告、联网、数据和权限。分开写各端独有功能。商店文案和审核说明使用平台当前语言和字段限制。
+Derive claims from each candidate build. Cover objectives, controls, failure conditions, progress, rewards, purchases, ads, networking, data and permissions. Respect current field limits. Supply only requested fields. Include a one-line pitch, gameplay loop, features, instructions, developer note, changelog and reproducible review steps as needed. Never invent metrics, approvals, licenses or test results.
 
-- 复用有权使用的图标、标题、角色与游戏内素材。按后台尺寸单独导出，保留原件。宣传图包含完整标题、清晰主体，去除其他平台标志、引流码、调试信息和操作教程。截图从目标构建取得，方向和比例一致，展示不同的真实游玩阶段，避免菜单、加载和重复帧。核对短边、比例、文件类型与大小。录像核对实际声音、画幅、时长及是否包含私人信息。
-- 准备一句话简介、核心循环、特色、操作方法、开发者的话、版本更新说明和审核员复现路径。只提交需要的字段。不要虚构试玩数据、成绩、版号、备案、授权或测试结论。
-- 若要求《游戏内容介绍说明》，先找用户范例并保留原件。按当前模板制作 DOCX，常见章节为总体介绍、背景、主要角色、场景、情节、玩法、功能系统、道具装备、技能。目录对应正文，用图文说明入口、操作、反馈、限制和结算。没有的系统如实说明。核验图片嵌入、排版分页、占位符清除和文件上限。
-- 沿用项目已有的非敏感发布记录。若需新建，放在所有上传范围外或显式排除。记录平台、作品名、应用或路径标识、版本、文件摘要、提交时间、状态、后台链接和下个动作。二维码、调试资料及未公开敏感文件独立保存。不要把项目数据写回全局 Skill。
+Use authorized artwork and preserve originals. Export to console specifications. Keep the title and subject visible. Remove other platforms' branding, referral codes, debug overlays and tutorials. Capture distinct gameplay stages on the target build with consistent orientation and aspect ratio. Check dimensions, format, size and video duration, audio and privacy.
 
-交付时每个平台用一行说明。若用户只要求本地交付，给出可上传的产物与自测结果。若要求公开，报告服务端实际状态和可核实链接，标明待审、资质或分发限制。平台明确要求等待时不要无意义轮询。
+For 《游戏内容介绍说明》 preserve the user's example and follow the current DOCX template. Match the contents page to sections on overview, setting, characters, scenes, story, mechanics, systems, equipment and skills. Illustrate entry points, controls, feedback, limits and results. Mark absent systems accurately. Verify embedded images, pagination, placeholders and file size.
+
+Keep release records outside uploads and the global skill. Track platform, title, ID or slug, version, digest, submission time, status, console URL and next step. Store QR codes and sensitive files separately. Report local results or verified publication status as requested. Respect required wait periods.

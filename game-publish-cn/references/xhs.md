@@ -1,22 +1,18 @@
-# 小红书小工具发布
+# Xiaohongshu MiniTool
 
-使用[创作服务平台](https://creator.xiaohongshu.com/new/red-app)的 Builder Hub → 小工具。先核对[官方能力清单](https://miniapp-sandbox.xiaohongshu.com/minitool/doc)、当前账号权限及作品记录。普通小程序、笔记投稿与此入口分开处理。
+Open [Creator Center](https://creator.xiaohongshu.com/new/red-app) → Builder Hub → 小工具. Verify [current capabilities](https://miniapp-sandbox.xiaohongshu.com/minitool/doc), account access and existing entries.
 
-## 选择流程
+## Choose a route
 
-- 手动上传路径。在上传页第一步「调整为符合小红书规范的代码格式」获取本次完整改写口令，按新建或已有 H5 选择。按口令从官方来源获取配套 Skill，在独立工作目录按指定方式解包，阅读 SKILL.md，核对脚本来源和作用，再按该版本完成改写、校验、修复和打包。第二步上传完整 ZIP。每次核对版本，别复用旧口令。
-- Agent 代管路径。在已授权的账号中选「用agent创作」，确认「让agent帮我管理小工具」授权范围，按当前开发口令接入官方流程，执行获授权的开发、测试、预览、上传或查询审核。涉及内测 AI API 时先核对限制，目前第三方 Agent 不支持上传此类作品，改走后台支持的路径。
-- 优先复用已授权的浏览器会话。缺少入口或登录时先做独立构建和本地预检，说明尚缺哪一步。口令和授权数据不要写进仓库、共享 Skill、ZIP、日志或回复。官方配套校验与本地预检分别记录。
+- Manual upload. Under 调整为符合小红书规范的代码格式 get the complete current 改写口令 for a new tool or existing H5. Obtain the matching official skill from the specified source. Unpack separately, read SKILL.md and inspect scripts before use. Follow that version's adaptation, validation, repair and packaging steps. Upload the complete ZIP in step two.
+- Delegated. Under 用agent创作 verify the scope of 让agent帮我管理小工具. Use the current 开发口令 for authorized development, testing, preview, upload or status checks. Check beta AI API restrictions. Use the supported console route when third-party uploads are unavailable.
+- Reuse authorized sessions. Keep prompts and credentials out of files, logs and replies. Without access, complete local work and identify the missing official step.
 
-## 独立构建
+## Build and verify
 
-1. 从共享玩法生成独立网页构建。只用容器注入的 window.xhs，按文档检测 window.xhs.miniTool 和具体方法。清除 Toy SDK、微信开放数据域、Tap 登录及外部统计。禁止页面直连外网或 CDN。复查 CSS、动态导入、字体、音视频、请求与第三方库。
-2. 仅一个 HTML 入口，推荐根目录 index.html。JS 放在包内 .js，用 <script src="./app.js"></script> 与 addEventListener。禁用内联脚本、行内事件、javascript:、eval、new Function、WebAssembly 和 SharedArrayBuffer。允许内联 CSS。除 HTML、JS、CSS，仅打包 png、jpg、jpeg、gif、webp、svg、mp3、m4a、aac、wav、mp4、woff、woff2、json。资源按相对路径完整打包，可将非首屏资源放入 assets/ 参与优化，入口及首屏关键依赖随主包。
-3. 最终 JS 含依赖同时满足 ES2017 和 Chrome/WebView 61。转译新语法，保留基础 CSS，检测高级 API。用 getWindowInfo 等可用能力校准安全区与触控，测尺寸变更。按需勾选相机、麦克风、头像昵称等实际权限，拒绝时提供可用的基础玩法。
-4. 正常存档用 miniTool.getStorage / setStorage（9.46.0 起）。仅明确低于最低版本且必须兼容时才走浏览器存储兼容路径。版本未知、方法缺失、拒绝、超额和调用失败时保留内存进度并提示未持久化。更新前按官方 §3.7 排查历史存档，迁移可重试，写后读回校验，保留旧副本且不覆盖新记录。云存储与排行榜需核对内测权限和版本，不具备时保留本机成绩，不承诺好友榜。
-
-## 验证和交付
-
-- 用 scripts/check.py xhs 检查实际 ZIP。它只检查结构、入口静态引用和部分风险特征。另跑当次官方 Skill 的检查，修复后重建并复验。
-- 用最终同一 ZIP 做平台预览，重点验证 Android 真机 Canvas/WebGL 稳定性、冷启动、资源缺失、暂停恢复、重复闯关和存档恢复，交叉检查 iOS。记录机型、客户端版本、结果和未测项。发现黑屏先查脚本策略、语法、资源路径和渲染能力。
-- 按当前后台填写名称、玩法、封面和所需声明，核对作品及版本后按授权上传或提审。查看对应作品状态，返回包路径、摘要、预览或作品链接、审核状态及退回原因。仅预览成功时不要标为上线。
+1. Produce a standalone web build. Detect injected window.xhs, window.xhs.miniTool and individual methods. Remove Toy SDK, WeChat open data, Tap login and external analytics. No direct internet or CDN requests. Inspect CSS, dynamic imports, fonts, media and libraries.
+2. Use one HTML entry, preferably index.html at root. Load packaged JS via `<script src="./app.js"></script>` and use addEventListener. Avoid inline scripts, handler attributes, javascript: URLs, eval, new Function, WebAssembly and SharedArrayBuffer. Inline CSS is allowed. Besides HTML, CSS and JS, package only png, jpg, jpeg, gif, webp, svg, mp3, m4a, aac, wav, mp4, woff, woff2 and json. Use relative paths. Keep critical files in the main bundle. Include optional optimized assets under assets/.
+3. Target ES2017 and Chrome/WebView 61 including dependencies. Provide CSS fallbacks and feature checks. Test resizing, safe areas and input with getWindowInfo where available. Declare only required permissions such as camera, microphone, avatar and nickname. Handle denial.
+4. Use miniTool.getStorage and setStorage from 9.46.0. Browser storage compatibility requires a confirmed older client and actual need. On unknown version, missing APIs, denial, quota or failure keep progress in memory and warn about persistence. For upgrades follow §3.7. Make migration retryable, read back writes, retain originals and preserve newer saves. Verify beta eligibility and versions for cloud storage and rankings. Otherwise keep local scores.
+5. Run the xhs checker on the final ZIP and record official validation separately. Rebuild and retest fixes. Preview the same ZIP, test Canvas/WebGL stability on Android hardware and cross-check iOS. Record device, client and gaps. For black screens check script policy, syntax, paths and rendering support.
+6. Verify name, gameplay, cover, declarations and version. Submit within scope. Record the digest, preview or live link, review status and rejection reasons.

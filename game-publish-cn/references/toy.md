@@ -1,17 +1,17 @@
-# 哔哩哔哩 Toy
+# Bilibili Toy
 
-[发布平台](https://www.bilibili.com/toy/publish/) · [使用手册](https://www.bilibili.com/toy/publish/guide) · [SDK](https://www.bilibili.com/toy/publish/sdk)
+[Publish](https://www.bilibili.com/toy/publish/) · [Guide](https://www.bilibili.com/toy/publish/guide) · [SDK](https://www.bilibili.com/toy/publish/sdk)
 
-## 静态版
+## Build
 
-- 生产构建以相对路径 ./ 加载本地资源，入口 index.html 放 ZIP 根目录，路由需要时用 hash。禁止站外跳转。用 toy.navigate 做站内跳转。包内带齐媒体、字体和解码器；检查运行时拼出的 URL、文件扩展名、数量、当前账号包体上限、外部服务权限和 CSP。不要为方便测试而把本地服务器地址打进去。
-- 在 head 引入 `<script src="//s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js"></script>`。使用异步加载时处理加载先后和失败，不让 SDK 阻塞首屏。浏览器预览用本地 HTTP 的 /toy/测试路径/，检查刷新、音频解锁、控制台与 404，再到发布平台预览。
-- 先探测 toy.isSupport 并捕获调用失败。App 用 onContainerChange 消费首帧及后续 viewport 和 safeArea，单位为 CSS 像素，不重复扣除胶囊高度。旧环境用 getContainerState 加 resize，普通 Web 用可用容器尺寸。监听器销毁时取消。以实际画布矩形换算触控。验证手机全屏、桌面和方向变化。仅启用并实测过的边看边玩模式，检查半屏可读性、音频和视频共存。
-- 只接入用户需要的功能。游客或拒绝授权仍能进入允许的内容。云存档在过关等节点批量提交，读取后先合并，避免落后设备覆盖高进度。页面关闭回调不保证执行。榜位仅 1 至 5，分数按整数取最大值，竞速可用负百分秒，保留显示换算并校验范围。不能默认无限关卡各有一张榜。提交一次，缓存几秒属正常，不轮询。公开展示玩家自填内容前按平台要求检测。无需要不申请用户资料或新增付费入口。
+- Put index.html at the ZIP root. Use relative paths and optional hash routing. Bundle media, fonts and decoders. Check generated URLs, extensions, counts, account limits, external service permissions and CSP. Remove test hosts and external navigation. Use toy.navigate for internal links.
+- Load `<script src="//s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js"></script>` in the head. Handle SDK timing and failure without blocking startup. Serve locally under /toy/test/ and check refresh, audio unlock, console errors and missing files before platform preview.
+- Probe toy.isSupport and catch failures. Subscribe to onContainerChange for initial and updated viewport and safeArea in CSS pixels. Count the capsule only once. Fall back to getContainerState on resize or ordinary web layout. Unsubscribe on teardown. Map touches via canvas bounds. Test fullscreen, desktop, rotation and any enabled 边看边玩 layout with video and audio.
+- Keep guest play available. Request profiles or payment only when needed. Merge cloud progress before batched checkpoint writes. Page close callbacks can be missed. Boards 1–5 retain the highest integer score. For timed runs use negative centiseconds within the supported range and reverse for display. Plan board allocation across levels. Submit once per result and allow for caching without polling. Check player input before public display.
 
-## 上传与核实
+## Publish
 
-1. 先检查账号、发布资格、发布记录、原作品路径及当前选中的草稿。优先用可用的官方工具或复用用户已有 Chrome 会话。用已授权的 MCP 或 CDP，限目标发布页。保持连接，授权弹窗由用户处理。不要读登录凭据、重启用户 Chrome 或清除会话。中断后先检查已填字段和发布记录。
-2. 已有作品走更新，保持原 slug。新作填标题、可用路径、游戏分类，上传 ZIP。按当次页面要求检查封面和图标，常见为 4∶3 封面 1200×900、1∶1 图标 500×500。确认裁切后没有丢标题或角色。不要把作者预览 URL 当公开地址。
-3. 核实主题、访问范围、仅 App、边看边玩、视频关联、水印与礼物关联。上架一般要求公开可发现，默认值有时仅链接可见。说明绑定动态的可见范围和删除联动。不要擅自关联 UP 主、视频或礼物。涉及用户创作内容时遵循当页水印要求。
-4. 上传后看真实预览，排查顶部和底部遮挡、黑屏、超时和安全检查。发布后读发布记录，记录名称、路径、提交时间、可见范围和状态。若出现 HTTP 超时，先查记录并检查错误提示。确认没有受理后才沿用原表单和路径重试一次。审核中不要重发。通过后验证正式页面或给出后台实际返回的链接。
+1. Verify account, eligibility, listing history, slug and draft. Prefer official tools or the authorized Chrome session. Limit MCP or CDP to the target page.
+2. Preserve the slug on updates. For new entries set title, available path and game category. Upload the ZIP. Check current specs and cropping. Common sizes are 1200×900 for covers and 500×500 for icons.
+3. Verify theme, discoverability, App-only access, 边看边玩, video links, watermarks and gifts. Check for link-only defaults. Explain linked 动态 visibility and deletion behavior. Obtain authorization for associations. Follow watermark rules for user content.
+4. Preview for overlays, black screens, timeouts and safety checks. Read back title, slug, time, audience and status. After HTTP timeout inspect records and errors. Retry the same form and path once only after confirming non-acceptance. Never resubmit during review. Verify the live page after approval and distinguish preview links from public URLs.

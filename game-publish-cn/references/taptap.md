@@ -1,20 +1,20 @@
 # TapTap
 
-[官方 CLI](https://developer.taptap.cn/v3/cli/) · [小游戏工程](https://developer.taptap.cn/minigameapidoc/dev/tutorial/overview/) · [素材要求](https://developer.taptap.cn/docs/store/release/publish/material/)
+[CLI](https://developer.taptap.cn/v3/cli/) · [Mini games](https://developer.taptap.cn/minigameapidoc/dev/tutorial/overview/) · [Assets](https://developer.taptap.cn/docs/store/release/publish/material/)
 
-## 识别与创建
+## Identify the app
 
-先执行 `taptap-cli version`、`auth status`、`overview --json`。缺少工具时按官方说明安装 @taptap/cli。登录由用户在官方链接完成，不读取凭据文件。查 `taptap-cli skills list`，按阶段用 `taptap-cli skills read <名称>` 读取本机 taptap-identity、taptap-publish-game、taptap-materials、taptap-package-management、taptap-app-edit 或 taptap-qualification。用 `schema 服务 操作` 或完整命令的 `--help` 核对输入。
+Use taptap-cli as the command prefix. Install @taptap/cli per official instructions if missing. Check version, auth status and overview --json. Let the user sign in through the official link. Use skills list and skills read <name> for the relevant taptap-identity, taptap-publish-game, taptap-materials, taptap-package-management, taptap-app-edit or taptap-qualification guide. Verify syntax via schema <service> <operation> or --help.
 
-- 用 `app +list --dev-id <厂商ID> --kw "<游戏名>"` 查重，匹配后再读实际资料。确认厂商在此作品中的开发、发行角色与枚举含义，不根据英文名称猜。新建用 app create 预览，按用户已确认的游戏名、分类、角色和包体方向执行，复用预览的幂等键和数据。读回 app analyze-status 和 package-management get-available-package-types。
-- 微信 Canvas 项目可选 Tap 小游戏 mini_app，根目录检查 game.js、game.json、project.config.json。首个 tap.createCanvas 用作上屏画布，按宿主能力适配安全区、触控、后台、音频和本地存档。去除微信专属按钮、开放数据域和 AppID。若明确采用 H5，走 H5 构建和 upload-h5-package 流程。应用已声明的包体类型不能擅自切换。
-- 后续命令带本项目的 --dev-id、--app-id。新版本先查草稿是否可编辑和包体库已有版本，避免重复建包。需要建草稿时按当前 CLI 预览、创建并重读字段快照。
+Search with `app +list --dev-id <publisher> --kw "<title>"`. Verify developer/publisher roles and enum values. For a new listing preview app create and reuse the confirmed title, category, roles, package type, payload and idempotency key. Read app analyze-status and package-management get-available-package-types. Pass --dev-id and --app-id thereafter. Check editable drafts and existing versions before creating either. Preview draft creation and reread its fields.
 
-## 原生小游戏发布路径
+For mini_app check game.js, game.json and project.config.json at root. The first tap.createCanvas is visible. Adapt safe areas, input, lifecycle, audio and storage. Remove WeChat buttons, open data domain and AppID. For declared H5 use upload-h5-package. Preserve the registered package type.
 
-1. 用 `upload-mini-app-package <目录或ZIP> --dry-run` 检查入口与归档。上传路径在工作目录内。获授权执行时改用 --yes。保存返回的 miniAppArtifactId、taskId、cliTaskId，分别用于建版和恢复任务。中断先查 task +list / +get，确认可续传时用 +resume。只有产物 ID 时，先查原上传回执和本地任务详情，以厂商、应用、产物 ID 和文件摘要核对，找回服务端 taskId。cliTaskId 仅用于本地任务，不能当作 taskId。再查已有开发版本，无法确认对应关系时停止建版，避免重复上传。
-2. 用 `package-management +create-mini-app-version --artifact-id <产物ID> --task-id <任务ID> --version-name <版本> --idempotency-key <本次稳定键> --dry-run`。核对后同一参数改用 --yes，按需加 --qr-output 指定自测码。读 list-mini-app-packages 确认真正的 package_id，核实横竖屏、扫码实测与平台自动测试结果。
-3. 用 app list-packages 找到 ready 候选和 package_slots.main。可用时将候选的 package_id 原类型填到 package.id，type 取候选 type，slot 用 main，expected 原样带回。app select-package 预览后执行，再读 current_bindings。产物上传、开发版本、自测、资料主包绑定是四个独立状态。核准材料另有选包入口时按其要求再选已自测版本。
-4. app get-module 分别读 basic-info、developer-info、assets-upload、profile-promotion、platform-status。按实际 image_spec 和 collection_spec 备图。upload 预览并上传图片，资料写入保留 url 和完整 info。app save-changes 每个字段带最近一次 current_value 作为 expected，截图数组按意图设置 op。保存后回读，冲突先查差异。上传素材库本身不会更新商店页。
-5. 用 `app +readiness --with-precheck` 核对文案、素材、资质、预审和分发。检查预审反馈，即使 can_submit 为真也不能推断内容通过。横图保留完整标题，去掉无关宣传语和操作指令。修正后重跑。查 qualification get-assessment、get-privacy-progress、get-mini-app-filing-progress，按实际结果核对联网、内购、AI、IP、适龄、隐私、备案和其他资质。区分制作时用 AI 和游戏内接入 AI。微信的办理记录不能证明 TapTap 已完成。
-6. 分别确认 Android、iOS 等可见平台允许的状态和上线安排。敬请期待、预约、正式上线互不等价。依本机审核流程准备快照、预检、提交、查询 app list-versions。区分审核通过后自动上线与手动发布。对需要本人操作的事项提供后台实际链接。
+## Native release
+
+1. Preview `upload-mini-app-package <directory-or-zip> --dry-run` inside the working directory. Use --yes for authorized execution. Save miniAppArtifactId, server taskId and local cliTaskId separately. On interruption inspect task +list and +get before +resume. Recover missing taskId from receipts and task details by matching publisher, app, artifact and digest. Check existing versions. Stop if mapping remains uncertain.
+2. Preview `package-management +create-mini-app-version --artifact-id <artifact> --task-id <server-task> --version-name <version> --idempotency-key <stable-key> --dry-run`. Replace --dry-run with --yes after verification. Use --qr-output for self-test codes. Confirm package_id via list-mini-app-packages. Verify orientation, device self-test and automated results.
+3. Inspect ready candidates and package_slots.main via app list-packages. Map package_id to package.id preserving its type. Copy candidate type, set slot to main and return expected unchanged. Preview and execute app select-package, then read current_bindings. Track upload, version creation, self-test and binding separately. Select the tested build again under 小游戏包体 if required for review.
+4. Read basic-info, developer-info, assets-upload, profile-promotion and platform-status via app get-module. Follow image_spec and collection_spec. Preview upload and retain url and full info. Apply app save-changes with each latest current_value as expected and the intended screenshot array op. Read back changes and inspect conflicts. Asset uploads alone leave store fields unchanged.
+5. Run app +readiness --with-precheck. Review feedback even if can_submit is true. Keep full titles on landscape art and remove instructions. Recheck after fixes. Inspect qualification get-assessment, get-privacy-progress and get-mini-app-filing-progress. Verify networking, purchases, in-game AI versus development tools, IP, age rating, privacy and TapTap-specific filing.
+6. Verify Android and iOS distribution separately. Distinguish 敬请期待, 预约 and 正式上线. Follow the current CLI snapshot, precheck and submission flow. Query app list-versions. Confirm automatic or manual rollout and link any outstanding owner actions.

@@ -1,4 +1,4 @@
 interface:
-  display_name: "小游戏四平台发布"
-  short_description: "适配、打包、自测和发布 TapTap、哔哩哔哩 Toy、微信小游戏与小红书小工具"
-  default_prompt: "用 $game-publish-cn 检查当前游戏，分别适配 TapTap、B 站 Toy、微信小游戏和小红书小工具，打包自测并列出上架前的缺项。"
+  display_name: "Game Ship"
+  short_description: "Build, test and publish mini games on four platforms in China"
+  default_prompt: "Use $game-publish-cn to adapt and test this game for TapTap, Bilibili Toy, WeChat Mini Games and Xiaohongshu MiniTool. List missing release materials."
